@@ -43,9 +43,7 @@ public partial class App : Application
         MainWindow.UseStudio();
 #endif
 
-        // Create SQLite connection
-        // Ensure SQLite native provider is initialized (required on Android)
-        SQLitePCL.Batteries_V2.Init();
+        // Create SQLite connection (SQLiteConnection's static constructor initializes SQLitePCL.Batteries_V2.Init())
 
         var dbPath = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "pomodoro.db");
         var dbDir = System.IO.Path.GetDirectoryName(dbPath);
